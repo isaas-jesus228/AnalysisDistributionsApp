@@ -1,0 +1,109 @@
+\doxysection{Класс Lab2.\+Distributions.\+Exponential\+Distribution}
+\hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution}{}\label{class_lab2_1_1_distributions_1_1_exponential_distribution}\index{Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}}
+
+
+Класс экспоненциального распределения  
+
+
+Граф наследования:\+Lab2.\+Distributions.\+Exponential\+Distribution:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_lab2_1_1_distributions_1_1_exponential_distribution}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_a5c326720a179f1b0f2b741d8490a4542}{Exponential\+Distribution}} (double inverse\+Scale)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_ab823824f7908bedeca4bdefa0d21e6b1}{Density\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_a905747dc60b6d79eddebd06858c87132}{Function\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_ab40d5296be8bee6e47d85d26520a1d57}{Inverse\+Function\+Dist}} (double y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс экспоненциального распределения 
+
+Класс, который определяет интерфейс \doxylink{interface_lab2_1_1_distributions_1_1_i_distribution}{IDistribution} и представляет экспоненциальное распределение 
+
+\label{class_lab2_1_1_distributions_1_1_exponential_distribution_doc-constructors}
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_a5c326720a179f1b0f2b741d8490a4542}\index{Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}!ExponentialDistribution@{ExponentialDistribution}}
+\index{ExponentialDistribution@{ExponentialDistribution}!Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}}
+\doxysubsubsection{\texorpdfstring{ExponentialDistribution()}{ExponentialDistribution()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_exponential_distribution_a5c326720a179f1b0f2b741d8490a4542} 
+Lab2.\+Distributions.\+Exponential\+Distribution.\+Exponential\+Distribution (\begin{DoxyParamCaption}\item[{double}]{inverse\+Scale}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em inverse\+Scale} & Обратный коэффициент масштаба экспоненциального распредления \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_lab2_1_1_distributions_1_1_exponential_distribution_doc-func-members}
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_ab823824f7908bedeca4bdefa0d21e6b1}\index{Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}!DensityDist@{DensityDist}}
+\index{DensityDist@{DensityDist}!Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}}
+\doxysubsubsection{\texorpdfstring{DensityDist()}{DensityDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_exponential_distribution_ab823824f7908bedeca4bdefa0d21e6b1} 
+double Lab2.\+Distributions.\+Exponential\+Distribution.\+Density\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+Вычисляет значение функции плотности вероятности 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции плотности вероятности \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a2208bbcb0ecac735bd2ddab2f666ed6d}{Lab2.\+Distributions.\+IDistribution}}.
+
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_a905747dc60b6d79eddebd06858c87132}\index{Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}!FunctionDist@{FunctionDist}}
+\index{FunctionDist@{FunctionDist}!Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}}
+\doxysubsubsection{\texorpdfstring{FunctionDist()}{FunctionDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_exponential_distribution_a905747dc60b6d79eddebd06858c87132} 
+double Lab2.\+Distributions.\+Exponential\+Distribution.\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+Вычисляет значение функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a22a0803bdaac454958bf5da36773d432}{Lab2.\+Distributions.\+IDistribution}}.
+
+\Hypertarget{class_lab2_1_1_distributions_1_1_exponential_distribution_ab40d5296be8bee6e47d85d26520a1d57}\index{Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}!InverseFunctionDist@{InverseFunctionDist}}
+\index{InverseFunctionDist@{InverseFunctionDist}!Lab2.Distributions.ExponentialDistribution@{Lab2.Distributions.ExponentialDistribution}}
+\doxysubsubsection{\texorpdfstring{InverseFunctionDist()}{InverseFunctionDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_exponential_distribution_ab40d5296be8bee6e47d85d26520a1d57} 
+double Lab2.\+Distributions.\+Exponential\+Distribution.\+Inverse\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{y}{}\end{DoxyParamCaption})}
+
+Вычисляет значение обратной функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em y} & Аргумент обратной функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке y 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_ad0bca0930d78c2d7ab3bef10db869514}{Lab2.\+Distributions.\+IDistribution}}.
+
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Distributions/\+Exponential\+Distribution.\+cs\end{DoxyCompactItemize}

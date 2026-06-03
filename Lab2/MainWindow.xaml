@@ -1,0 +1,291 @@
+﻿<Window x:Class="Lab2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab2"
+        xmlns:SP="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="810" Width="1350
+        " FontFamily="Roboto Thin">
+
+    <Window.Resources>
+        <Style TargetType="TextBox" x:Key="TB">
+            <Setter Property="Background" Value="#FFE5FFF9"/>
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontFamily" Value="Roboto Thin"/>
+        </Style>
+
+        <ControlTemplate x:Key="TextBoxBaseControlTemplate" TargetType="{x:Type TextBoxBase}">
+            <Border Background="{TemplateBinding Background}" 
+                x:Name="Bd" BorderBrush="#33000000"
+                BorderThickness="3" CornerRadius="10">
+                <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" TargetName="Bd"/>
+                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                </Trigger>
+                <Trigger Property="Width" Value="Auto">
+                    <Setter Property="MinWidth" Value="100"/>
+                </Trigger>
+                <Trigger Property="Height" Value="Auto">
+                    <Setter Property="MinHeight" Value="20"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style TargetType="Button"  x:Key="StartSt">
+            <Setter Property="Background" Value="#FF0A3C14"/>
+            <Setter Property="Foreground" Value="#FFE5FFF9"/>
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontFamily" Value="Roboto Thin"/>
+        </Style>
+
+        <ControlTemplate TargetType="Button" x:Key="StartT">
+            <Border BorderThickness="0" Background="{TemplateBinding Background}" CornerRadius="10,10,10,10">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </ControlTemplate>
+
+        <Style x:Key="Item" TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabItem}">
+                        <Border x:Name="Border" BorderThickness="1,1,1,0" CornerRadius="5,5,0,0"
+                        Padding="25,5,25,5" Margin="0,0,0,0" BorderBrush="#990C4B19">
+                            <ContentPresenter x:Name="ContentSite" ContentSource="Header" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="TextElement.Foreground" TargetName="ContentSite" Value="Black"/>
+                                <Setter TargetName="Border" Property="Background" Value="#990C4B19"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="False">
+                                <Setter Property="TextElement.Foreground" TargetName="ContentSite" Value="Black"/>
+                                <Setter TargetName="Border" Property="Background" Value="#0C000000" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#FFE5FFF9">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="14*"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,20,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="13*"/>
+                <ColumnDefinition Width="1447*"/>
+                <ColumnDefinition Width="13*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="1" CornerRadius="20,20,20,20" Background="#FB0F5F20" Grid.ColumnSpan="3" Margin="13,0,26,0" Panel.ZIndex="0">
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="40" Color="#003B03" ShadowDepth="0"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="OpenButton" Grid.Column="0" Content="Файл" Margin="27,25,27,25" FontSize="24" Style="{StaticResource StartSt}" Template="{StaticResource StartT}" Click="Open_Click">
+                        <Button.ContextMenu>
+                            <ContextMenu Placement="Bottom"
+                                         HorizontalOffset="15"
+                                         Background="#FFE5FFF9"
+                                         BorderThickness="1"
+                                         BorderBrush="#FF0A3C14"
+                                         FontSize="16">
+                                <MenuItem Header="Export to PNG..." Click="PNG_Save_Click"/>
+                                <MenuItem Header="Export to JSON..." Click="JSON_Save_Click"/>
+                                <Separator/>
+                                <MenuItem Header="Import Session..." Click="Load_Session_Click"/>
+                                <MenuItem Header="Import Sample..." Click="Load_Sample_Click"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+
+                    <Button x:Name="clearButton" Grid.Column="5" Content="Стереть" FontSize="24" Click="Clear_Click" Style="{StaticResource StartSt}" Template="{StaticResource StartT}" Margin="27,25,27,25"/>
+
+                    <Button x:Name="startButton" Grid.Column="6" Content="Запуск" FontSize="24" Click="Start_Click" Style="{StaticResource StartSt}" Template="{StaticResource StartT}" Margin="27,25,27,25"/>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" HorizontalAlignment="Right" FontSize="36" Margin="0 0 10 0">x₀:</TextBlock>
+                        <TextBox x:Name="LeftBorder" TextWrapping="Wrap" Width="90" Background="#FFE5FFF9" VerticalContentAlignment="Center" FontSize="24" FontFamily="Roboto Thin" Template="{StaticResource TextBoxBaseControlTemplate}" Text="-3" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" Orientation="Horizontal">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" HorizontalAlignment="Right" FontSize="36" Margin="0 0 10 0">x₁:</TextBlock>
+                        <TextBox x:Name="RightBorder" HorizontalAlignment="Center" TextWrapping="Wrap" Width="90" Background="#FFE5FFF9" VerticalContentAlignment="Center" FontSize="24" FontFamily="Roboto Thin" Template="{StaticResource TextBoxBaseControlTemplate}" Text="3" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="3" Orientation="Horizontal">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" HorizontalAlignment="Right" FontSize="36" Margin="0 0 10 0">hN:</TextBlock>
+                        <TextBox x:Name="HNParameter" HorizontalAlignment="Center" TextWrapping="Wrap" Width="90" Background="#FFE5FFF9" VerticalContentAlignment="Center" FontSize="24" FontFamily="Roboto Thin" Template="{StaticResource TextBoxBaseControlTemplate}" Text="0,1" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="4" Orientation="Horizontal">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" HorizontalAlignment="Right" FontSize="36" Margin="0 0 10 0">N:</TextBlock>
+                        <TextBox x:Name="Count" HorizontalAlignment="Center" TextWrapping="Wrap" Width="90" Background="#FFE5FFF9" VerticalContentAlignment="Center" FontSize="24" FontFamily="Roboto Thin" Template="{StaticResource TextBoxBaseControlTemplate}" Text="1000" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,10,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="8*"/>
+                    <RowDefinition Height="45*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock HorizontalAlignment="Center" FontFamily="Roboto Thin" Foreground="#FB0F5F20" FontSize="46" Text="Функция распределения" Grid.Row="0"/>
+
+                <SP:WpfPlot  x:Name="Function" Canvas.Left="10" Canvas.Top="10" Background="#FFE5FFF9" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15" Grid.Row="1"/>
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="8*"/>
+                    <RowDefinition Height="45*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock HorizontalAlignment="Center" FontFamily="Roboto Thin" Foreground="#FB0F5F20" FontSize="46" Text="Плотность распределения" Grid.Row="0"/>
+
+                <SP:WpfPlot Grid.Row="1" x:Name="Density" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="15" Background="#FFE5FFF9"/>
+            </Grid>
+        </Grid>
+
+        <TabControl x:Name="tabControl" Margin="10,10,10,10" Grid.Row="2" BorderBrush="#990C4B19" Background="Transparent" Grid.ColumnSpan="4">
+
+            <TabItem x:Name="Uniform" Header="Равномерное" FontSize="16" Style="{StaticResource Item}" IsSelected="True">
+                <Grid Background="#FF0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="a:"/>
+                        <TextBox x:Name="UniformLeftPosition" Text="0" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="b:"/>
+                        <TextBox x:Name="UniformRightPosition" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem IsSelected="True" x:Name="Normal" Header="Нормальное" FontSize="16" Style="{StaticResource Item}">
+                <Grid Background="#FB0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="μ:"/>
+                        <TextBox x:Name="NormalShift" Text="0" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="σ:"/>
+                        <TextBox x:Name="NormalScale" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="Exponential" Header="Экспоненциальное" FontSize="16" Style="{StaticResource Item}">
+                <Grid Background="#FB0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="λ:"/>
+                        <TextBox x:Name="ExpScale" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Laplace" Header="Лаплас" FontSize="16" Style="{StaticResource Item}" IsSelected="True">
+                <Grid Background="#FB0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="α:"/>
+                        <TextBox x:Name="LaplaceShift" Text="0" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="β:"/>
+                        <TextBox x:Name="LaplaceScale" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Cauchy" Header="Коши" FontSize="16" Style="{StaticResource Item}" IsSelected="True">
+                <Grid Background="#FB0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="x₀"/>
+                        <TextBox x:Name="CauchyShift" Text="0" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="γ:"/>
+                        <TextBox x:Name="CauchyScale" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="Gumbel" Header="Гамбель" FontSize="16" Style="{StaticResource Item}" IsSelected="True">
+                <Grid Background="#FB0F5F20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="μ:"/>
+                        <TextBox x:Name="GumbelShift" Text="0" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Roboto Thin" Foreground="#FFE5FFF9" FontSize="48" Text="β:"/>
+                        <TextBox x:Name="GumbelScale" Text="1" FontSize="36" FontFamily="Roboto Thin" Background="#FFE5FFF9" Margin="10,0,0,0" Template="{StaticResource TextBoxBaseControlTemplate}" Width="178" Height="44"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

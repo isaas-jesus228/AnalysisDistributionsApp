@@ -1,0 +1,91 @@
+\doxysection{Интерфейс Lab2.\+Distributions.\+IDistribution}
+\hypertarget{interface_lab2_1_1_distributions_1_1_i_distribution}{}\label{interface_lab2_1_1_distributions_1_1_i_distribution}\index{Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}}
+
+
+Интерфейс распрделения  
+
+
+Граф наследования:\+Lab2.\+Distributions.\+IDistribution:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=0.885375cm]{interface_lab2_1_1_distributions_1_1_i_distribution}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a22a0803bdaac454958bf5da36773d432}{Function\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a2208bbcb0ecac735bd2ddab2f666ed6d}{Density\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_ad0bca0930d78c2d7ab3bef10db869514}{Inverse\+Function\+Dist}} (double y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Интерфейс распрделения 
+
+Интерфейс, который описывает некоторое распределение 
+
+\label{interface_lab2_1_1_distributions_1_1_i_distribution_doc-func-members}
+\Hypertarget{interface_lab2_1_1_distributions_1_1_i_distribution_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{interface_lab2_1_1_distributions_1_1_i_distribution_a2208bbcb0ecac735bd2ddab2f666ed6d}\index{Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}!DensityDist@{DensityDist}}
+\index{DensityDist@{DensityDist}!Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}}
+\doxysubsubsection{\texorpdfstring{DensityDist()}{DensityDist()}}
+{\footnotesize\ttfamily \label{interface_lab2_1_1_distributions_1_1_i_distribution_a2208bbcb0ecac735bd2ddab2f666ed6d} 
+double Lab2.\+Distributions.\+IDistribution.\+Density\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [abstract]}}
+
+Вычисляет значение функции плотности вероятности 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции плотности вероятности \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещается в \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_cauchy_distribution_a6e2003128a0ea36b1e88339a3ee221b0}{Lab2.\+Distributions.\+Cauchy\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_ab823824f7908bedeca4bdefa0d21e6b1}{Lab2.\+Distributions.\+Exponential\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_laplace_distribution_a293c05413c7651bfc2e5c13f5239e274}{Lab2.\+Distributions.\+Laplace\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_normal_distribution_a16c9899ad2931ca39382022b985ddd9d}{Lab2.\+Distributions.\+Normal\+Distribution}} и \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_ac4718dfb7b562b21d658944f8791ce06}{Lab2.\+Distributions.\+Uniform\+Distribution}}.
+
+\Hypertarget{interface_lab2_1_1_distributions_1_1_i_distribution_a22a0803bdaac454958bf5da36773d432}\index{Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}!FunctionDist@{FunctionDist}}
+\index{FunctionDist@{FunctionDist}!Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}}
+\doxysubsubsection{\texorpdfstring{FunctionDist()}{FunctionDist()}}
+{\footnotesize\ttfamily \label{interface_lab2_1_1_distributions_1_1_i_distribution_a22a0803bdaac454958bf5da36773d432} 
+double Lab2.\+Distributions.\+IDistribution.\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [abstract]}}
+
+Вычисляет значение функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещается в \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_cauchy_distribution_a7b21246be7092e130e50629bd2a9afed}{Lab2.\+Distributions.\+Cauchy\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_a905747dc60b6d79eddebd06858c87132}{Lab2.\+Distributions.\+Exponential\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_laplace_distribution_a33d7a565d02e037812d5a94076ac05b3}{Lab2.\+Distributions.\+Laplace\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_normal_distribution_afa7abc28dd6e218aafac7664f42e4303}{Lab2.\+Distributions.\+Normal\+Distribution}} и \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_a7188ca41e1e0ffe70abfe0b44e72b67e}{Lab2.\+Distributions.\+Uniform\+Distribution}}.
+
+\Hypertarget{interface_lab2_1_1_distributions_1_1_i_distribution_ad0bca0930d78c2d7ab3bef10db869514}\index{Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}!InverseFunctionDist@{InverseFunctionDist}}
+\index{InverseFunctionDist@{InverseFunctionDist}!Lab2.Distributions.IDistribution@{Lab2.Distributions.IDistribution}}
+\doxysubsubsection{\texorpdfstring{InverseFunctionDist()}{InverseFunctionDist()}}
+{\footnotesize\ttfamily \label{interface_lab2_1_1_distributions_1_1_i_distribution_ad0bca0930d78c2d7ab3bef10db869514} 
+double Lab2.\+Distributions.\+IDistribution.\+Inverse\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [abstract]}}
+
+Вычисляет значение обратной функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em y} & Аргумент обратной функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке y 
+\end{DoxyReturn}
+
+
+Замещается в \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_cauchy_distribution_a07fcc7966fde89d5ff422203d19d86e0}{Lab2.\+Distributions.\+Cauchy\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_exponential_distribution_ab40d5296be8bee6e47d85d26520a1d57}{Lab2.\+Distributions.\+Exponential\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_laplace_distribution_a430612e2e3a56b965e12c2c75cd55517}{Lab2.\+Distributions.\+Laplace\+Distribution}}, \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_normal_distribution_abeda8d320d234c96f036d34c9899c25c}{Lab2.\+Distributions.\+Normal\+Distribution}} и \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_ade627387c95ea8233ee3d75d5c8c8f8d}{Lab2.\+Distributions.\+Uniform\+Distribution}}.
+
+
+
+Объявления и описания членов интерфейса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Distributions/\+IDistribution.\+cs\end{DoxyCompactItemize}

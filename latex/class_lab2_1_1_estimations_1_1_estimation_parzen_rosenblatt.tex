@@ -1,0 +1,73 @@
+\doxysection{Класс Lab2.\+Estimations.\+Estimation\+Parzen\+Rosenblatt}
+\hypertarget{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt}{}\label{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt}\index{Lab2.Estimations.EstimationParzenRosenblatt@{Lab2.Estimations.EstimationParzenRosenblatt}}
+
+
+Класс оценки Розенблатта-\/Парзена  
+
+
+Граф наследования:\+Lab2.\+Estimations.\+Estimation\+Parzen\+Rosenblatt:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_a05e8de7ebeffef92e2a531aee9c8f777}\label{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_a05e8de7ebeffef92e2a531aee9c8f777} 
+{\bfseries Estimation\+Parzen\+Rosenblatt} (List$<$ double $>$ list\+Sample, double minX, double maxX, double hN)
+\end{DoxyCompactItemize}
+\doxysubsection*{Открытые члены унаследованные от \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation}{Lab2.\+Estimations.\+Estimation}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_aac283b3c19b6d7cffeb4b6efde196a0f}{Estimation}} (List$<$ double $>$ list\+Sample, double minX, double maxX, double hN)
+\item 
+List$<$ double $>$ List$<$ double $>$ listY {\bfseries Get\+Estimation\+List} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Защищенные члены}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_af843ad2d3d6d9ad0534d7f434bb12099}\label{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_af843ad2d3d6d9ad0534d7f434bb12099} 
+override double {\bfseries Estimation\+Function} (double kernel\+Sum)
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_acf46674a4752ce6763d90d0c90b883bf}\label{class_lab2_1_1_estimations_1_1_estimation_parzen_rosenblatt_acf46674a4752ce6763d90d0c90b883bf} 
+override double {\bfseries Estimation\+Kernel\+Function} (double x)
+\end{DoxyCompactItemize}
+\doxysubsection*{Защищенные члены унаследованные от \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation}{Lab2.\+Estimations.\+Estimation}}}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_ac6f90370318f36ddb0e05069b278bb48}{Estimation\+Kernel\+Function}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_a39a4f47a093bfe8c45e91c35a1d3076c}{Estimation\+Function}} (double kernel\+Sum)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Дополнительные унаследованные члены}
+\doxysubsection*{Открытые атрибуты унаследованные от \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation}{Lab2.\+Estimations.\+Estimation}}}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ double $>$ \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_ab9f6960ca2d5a2ad103f0edd86d45113}{listX}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Защищенные данные унаследованные от \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation}{Lab2.\+Estimations.\+Estimation}}}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ double $>$ {\bfseries \+\_\+list\+Sample} = new List$<$double$>$()
+\item 
+double {\bfseries \+\_\+hN}
+\item 
+double {\bfseries \+\_\+min\+Value}
+\item 
+double {\bfseries \+\_\+max\+Value}
+\item 
+double {\bfseries \+\_\+step}
+\item 
+int {\bfseries \+\_\+count}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс оценки Розенблатта-\/Парзена 
+
+Класс определяющий функцию оценки и ядерную функцию оценки Розенблатта-\/Парзена 
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Estimations/\+Estimation\+Parzen\+Rosenblatt.\+cs\end{DoxyCompactItemize}

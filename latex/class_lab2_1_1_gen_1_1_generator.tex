@@ -1,0 +1,74 @@
+\doxysection{Класс Lab2.\+Gen.\+Generator}
+\hypertarget{class_lab2_1_1_gen_1_1_generator}{}\label{class_lab2_1_1_gen_1_1_generator}\index{Lab2.Gen.Generator@{Lab2.Gen.Generator}}
+
+
+Класс генератора  
+
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_lab2_1_1_gen_1_1_generator_a5b136a4e9442eecfa509e5a110046136}{Generator}} (\doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution}{IDistribution}} distribution)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_gen_1_1_generator_acbceb44a3cdeb76a284e4e0c29628377}{Generate}} ()
+\item 
+List$<$ double $>$ \doxymbox{\hyperlink{class_lab2_1_1_gen_1_1_generator_a3474ca5ecb877950b64ae4ef1fd25220}{Generate\+List}} (int count)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс генератора 
+
+Класс генартора псевдо-\/случайных чисел по определённому распределению 
+
+\label{class_lab2_1_1_gen_1_1_generator_doc-constructors}
+\Hypertarget{class_lab2_1_1_gen_1_1_generator_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_lab2_1_1_gen_1_1_generator_a5b136a4e9442eecfa509e5a110046136}\index{Lab2.Gen.Generator@{Lab2.Gen.Generator}!Generator@{Generator}}
+\index{Generator@{Generator}!Lab2.Gen.Generator@{Lab2.Gen.Generator}}
+\doxysubsubsection{\texorpdfstring{Generator()}{Generator()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_gen_1_1_generator_a5b136a4e9442eecfa509e5a110046136} 
+Lab2.\+Gen.\+Generator.\+Generator (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution}{IDistribution}}}]{distribution}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em distribution} & Распределение на основе которого будет работать генератор \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_lab2_1_1_gen_1_1_generator_doc-func-members}
+\Hypertarget{class_lab2_1_1_gen_1_1_generator_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_lab2_1_1_gen_1_1_generator_acbceb44a3cdeb76a284e4e0c29628377}\index{Lab2.Gen.Generator@{Lab2.Gen.Generator}!Generate@{Generate}}
+\index{Generate@{Generate}!Lab2.Gen.Generator@{Lab2.Gen.Generator}}
+\doxysubsubsection{\texorpdfstring{Generate()}{Generate()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_gen_1_1_generator_acbceb44a3cdeb76a284e4e0c29628377} 
+double Lab2.\+Gen.\+Generator.\+Generate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Генерирует псевдо-\/случайное число на основе распределения
+
+\begin{DoxyReturn}{Возвращает}
+Сгенерированное число 
+\end{DoxyReturn}
+\Hypertarget{class_lab2_1_1_gen_1_1_generator_a3474ca5ecb877950b64ae4ef1fd25220}\index{Lab2.Gen.Generator@{Lab2.Gen.Generator}!GenerateList@{GenerateList}}
+\index{GenerateList@{GenerateList}!Lab2.Gen.Generator@{Lab2.Gen.Generator}}
+\doxysubsubsection{\texorpdfstring{GenerateList()}{GenerateList()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_gen_1_1_generator_a3474ca5ecb877950b64ae4ef1fd25220} 
+List$<$ double $>$ Lab2.\+Gen.\+Generator.\+Generate\+List (\begin{DoxyParamCaption}\item[{int}]{count}{}\end{DoxyParamCaption})}
+
+Генерирует псевдо-\/случайную выборку на основе распределения
+
+
+\begin{DoxyParams}{Аргументы}
+{\em count} & Количество чисел в выборке \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Сгенерированная выборка 
+\end{DoxyReturn}
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Gen/\+Generator.\+cs\end{DoxyCompactItemize}

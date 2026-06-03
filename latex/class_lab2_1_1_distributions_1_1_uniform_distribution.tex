@@ -1,0 +1,111 @@
+\doxysection{Класс Lab2.\+Distributions.\+Uniform\+Distribution}
+\hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution}{}\label{class_lab2_1_1_distributions_1_1_uniform_distribution}\index{Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}}
+
+
+Класс равномерного распределения  
+
+
+Граф наследования:\+Lab2.\+Distributions.\+Uniform\+Distribution:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_lab2_1_1_distributions_1_1_uniform_distribution}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_aad2123b64614521212ec4927ebd0bdf2}{Uniform\+Distribution}} (double a, double b)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_a7188ca41e1e0ffe70abfe0b44e72b67e}{Function\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_ac4718dfb7b562b21d658944f8791ce06}{Density\+Dist}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_distributions_1_1_uniform_distribution_ade627387c95ea8233ee3d75d5c8c8f8d}{Inverse\+Function\+Dist}} (double y)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс равномерного распределения 
+
+Класс, который определяет интерфейс \doxylink{interface_lab2_1_1_distributions_1_1_i_distribution}{IDistribution} и представляет равномерное распределение 
+
+\label{class_lab2_1_1_distributions_1_1_uniform_distribution_doc-constructors}
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_aad2123b64614521212ec4927ebd0bdf2}\index{Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}!UniformDistribution@{UniformDistribution}}
+\index{UniformDistribution@{UniformDistribution}!Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}}
+\doxysubsubsection{\texorpdfstring{UniformDistribution()}{UniformDistribution()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_uniform_distribution_aad2123b64614521212ec4927ebd0bdf2} 
+Lab2.\+Distributions.\+Uniform\+Distribution.\+Uniform\+Distribution (\begin{DoxyParamCaption}\item[{double}]{a}{, }\item[{double}]{b}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em a} & Левая граница равномерного распредления \\
+\hline
+{\em b} & Правая граница равномерного распределения \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_lab2_1_1_distributions_1_1_uniform_distribution_doc-func-members}
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_ac4718dfb7b562b21d658944f8791ce06}\index{Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}!DensityDist@{DensityDist}}
+\index{DensityDist@{DensityDist}!Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}}
+\doxysubsubsection{\texorpdfstring{DensityDist()}{DensityDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_uniform_distribution_ac4718dfb7b562b21d658944f8791ce06} 
+double Lab2.\+Distributions.\+Uniform\+Distribution.\+Density\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+Вычисляет значение функции плотности вероятности 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции плотности вероятности \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a2208bbcb0ecac735bd2ddab2f666ed6d}{Lab2.\+Distributions.\+IDistribution}}.
+
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_a7188ca41e1e0ffe70abfe0b44e72b67e}\index{Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}!FunctionDist@{FunctionDist}}
+\index{FunctionDist@{FunctionDist}!Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}}
+\doxysubsubsection{\texorpdfstring{FunctionDist()}{FunctionDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_uniform_distribution_a7188ca41e1e0ffe70abfe0b44e72b67e} 
+double Lab2.\+Distributions.\+Uniform\+Distribution.\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+Вычисляет значение функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке x 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_a22a0803bdaac454958bf5da36773d432}{Lab2.\+Distributions.\+IDistribution}}.
+
+\Hypertarget{class_lab2_1_1_distributions_1_1_uniform_distribution_ade627387c95ea8233ee3d75d5c8c8f8d}\index{Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}!InverseFunctionDist@{InverseFunctionDist}}
+\index{InverseFunctionDist@{InverseFunctionDist}!Lab2.Distributions.UniformDistribution@{Lab2.Distributions.UniformDistribution}}
+\doxysubsubsection{\texorpdfstring{InverseFunctionDist()}{InverseFunctionDist()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_distributions_1_1_uniform_distribution_ade627387c95ea8233ee3d75d5c8c8f8d} 
+double Lab2.\+Distributions.\+Uniform\+Distribution.\+Inverse\+Function\+Dist (\begin{DoxyParamCaption}\item[{double}]{y}{}\end{DoxyParamCaption})}
+
+Вычисляет значение обратной функции распредления 
+\begin{DoxyParams}{Аргументы}
+{\em y} & Аргумент обратной функции распредления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции в точке y 
+\end{DoxyReturn}
+
+
+Замещает \doxymbox{\hyperlink{interface_lab2_1_1_distributions_1_1_i_distribution_ad0bca0930d78c2d7ab3bef10db869514}{Lab2.\+Distributions.\+IDistribution}}.
+
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Distributions/\+Uniform\+Distribution.\+cs\end{DoxyCompactItemize}

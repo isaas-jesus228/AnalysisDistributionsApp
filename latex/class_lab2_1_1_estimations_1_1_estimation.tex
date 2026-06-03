@@ -1,0 +1,139 @@
+\doxysection{Класс Lab2.\+Estimations.\+Estimation}
+\hypertarget{class_lab2_1_1_estimations_1_1_estimation}{}\label{class_lab2_1_1_estimations_1_1_estimation}\index{Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}}
+
+
+Абстрактный класс оценки выборки  
+
+
+Граф наследования:\+Lab2.\+Estimations.\+Estimation:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=1.305361cm]{class_lab2_1_1_estimations_1_1_estimation}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_aac283b3c19b6d7cffeb4b6efde196a0f}{Estimation}} (List$<$ double $>$ list\+Sample, double minX, double maxX, double hN)
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a16885340dbf975ca3f964394d2ea93f6}\label{class_lab2_1_1_estimations_1_1_estimation_a16885340dbf975ca3f964394d2ea93f6} 
+List$<$ double $>$ List$<$ double $>$ listY {\bfseries Get\+Estimation\+List} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ double $>$ \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_ab9f6960ca2d5a2ad103f0edd86d45113}{listX}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Защищенные члены}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_ac6f90370318f36ddb0e05069b278bb48}{Estimation\+Kernel\+Function}} (double x)
+\item 
+double \doxymbox{\hyperlink{class_lab2_1_1_estimations_1_1_estimation_a39a4f47a093bfe8c45e91c35a1d3076c}{Estimation\+Function}} (double kernel\+Sum)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Защищенные данные}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a79a6445468fdcaac1550911da12a7a38}\label{class_lab2_1_1_estimations_1_1_estimation_a79a6445468fdcaac1550911da12a7a38} 
+List$<$ double $>$ {\bfseries \+\_\+list\+Sample} = new List$<$double$>$()
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a44e743d6782347b325adc5bfd814e784}\label{class_lab2_1_1_estimations_1_1_estimation_a44e743d6782347b325adc5bfd814e784} 
+double {\bfseries \+\_\+hN}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a2d12dc18aebd489da8a92a13d87a4548}\label{class_lab2_1_1_estimations_1_1_estimation_a2d12dc18aebd489da8a92a13d87a4548} 
+double {\bfseries \+\_\+min\+Value}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_acd4ea59746f03111f5ae1fadc11f1659}\label{class_lab2_1_1_estimations_1_1_estimation_acd4ea59746f03111f5ae1fadc11f1659} 
+double {\bfseries \+\_\+max\+Value}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a1b6380557a85742f8adf356d755d0231}\label{class_lab2_1_1_estimations_1_1_estimation_a1b6380557a85742f8adf356d755d0231} 
+double {\bfseries \+\_\+step}
+\item 
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_af6c7e82e632d30f8ae6a9b4e8ec9e690}\label{class_lab2_1_1_estimations_1_1_estimation_af6c7e82e632d30f8ae6a9b4e8ec9e690} 
+int {\bfseries \+\_\+count}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Абстрактный класс оценки выборки 
+
+Абстрактный класс, который представляет оценку выборки 
+
+\label{class_lab2_1_1_estimations_1_1_estimation_doc-constructors}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_aac283b3c19b6d7cffeb4b6efde196a0f}\index{Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}!Estimation@{Estimation}}
+\index{Estimation@{Estimation}!Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}}
+\doxysubsubsection{\texorpdfstring{Estimation()}{Estimation()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_estimations_1_1_estimation_aac283b3c19b6d7cffeb4b6efde196a0f} 
+Lab2.\+Estimations.\+Estimation.\+Estimation (\begin{DoxyParamCaption}\item[{List$<$ double $>$}]{list\+Sample}{, }\item[{double}]{minX}{, }\item[{double}]{maxX}{, }\item[{double}]{hN}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Аргументы}
+{\em list\+Sample} & Список оцениваемой выборки \\
+\hline
+{\em minX} & Левая граница подинтервалов оценки \\
+\hline
+{\em maxX} & Правая граница подинтервалов границы \\
+\hline
+{\em hN} & Коэффициент сглаживания \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_lab2_1_1_estimations_1_1_estimation_doc-func-members}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_a39a4f47a093bfe8c45e91c35a1d3076c}\index{Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}!EstimationFunction@{EstimationFunction}}
+\index{EstimationFunction@{EstimationFunction}!Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}}
+\doxysubsubsection{\texorpdfstring{EstimationFunction()}{EstimationFunction()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_estimations_1_1_estimation_a39a4f47a093bfe8c45e91c35a1d3076c} 
+double Lab2.\+Estimations.\+Estimation.\+Estimation\+Function (\begin{DoxyParamCaption}\item[{double}]{kernel\+Sum}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [abstract]}, {\ttfamily [protected]}}
+
+Функция оценки
+
+
+\begin{DoxyParams}{Аргументы}
+{\em kernel\+Sum} & Алгебраическая сумма ядер \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение функции оценки 
+\end{DoxyReturn}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_ac6f90370318f36ddb0e05069b278bb48}\index{Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}!EstimationKernelFunction@{EstimationKernelFunction}}
+\index{EstimationKernelFunction@{EstimationKernelFunction}!Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}}
+\doxysubsubsection{\texorpdfstring{EstimationKernelFunction()}{EstimationKernelFunction()}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_estimations_1_1_estimation_ac6f90370318f36ddb0e05069b278bb48} 
+double Lab2.\+Estimations.\+Estimation.\+Estimation\+Kernel\+Function (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [abstract]}, {\ttfamily [protected]}}
+
+Ядерная функция
+
+
+\begin{DoxyParams}{Аргументы}
+{\em x} & Аргумент ядерной функции \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Значение ядерной функции 
+\end{DoxyReturn}
+
+
+\label{class_lab2_1_1_estimations_1_1_estimation_doc-variable-members}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_doc-variable-members}
+\doxysubsection{Данные класса}
+\Hypertarget{class_lab2_1_1_estimations_1_1_estimation_ab9f6960ca2d5a2ad103f0edd86d45113}\index{Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}!listX@{listX}}
+\index{listX@{listX}!Lab2.Estimations.Estimation@{Lab2.Estimations.Estimation}}
+\doxysubsubsection{\texorpdfstring{listX}{listX}}
+{\footnotesize\ttfamily \label{class_lab2_1_1_estimations_1_1_estimation_ab9f6960ca2d5a2ad103f0edd86d45113} 
+List$<$double$>$ Lab2.\+Estimations.\+Estimation.\+listX}
+
+Считает подинтервалы и соответствующие аргументам значения функции оценки
+
+\begin{DoxyReturn}{Возвращает}
+Кортеж из двух списков:\+ listX -\/ Список аргументов функции оценки listY -\/ Список значений функции оценки 
+\end{DoxyReturn}
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+Lab2/\+\+Estimations/\+Estimation.\+cs\end{DoxyCompactItemize}
